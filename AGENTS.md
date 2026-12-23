@@ -62,6 +62,7 @@ Same as CI (`.github/workflows/ci.yml`):
 
 ```bash
 pip install -r requirements.lock.txt -r requirements-dev.lock.txt
+pip install -r requirements-geo.lock.txt   # optional, installed on its own
 playwright install chromium
 python -c "import reverse_geocoder as rg; rg.search([(47.4, 8.6)])"   # warm the geocoder
 pytest --cov      # everything, each check reported on its own, with coverage
@@ -70,15 +71,19 @@ ruff check .      # mistakes the tests do not reach
 
 What CI does beyond that, so a green run here is not a surprise there:
 
-- `pytest` on Ubuntu with Python 3.11, 3.12 and 3.13, and on macOS 3.12.
-- Windows runs the **engine only** (`test_loop.py`, `test_pages.py`). The two
-  tests that start the editor as a separate process stop it with `SIGTERM`,
-  which Windows does not have. The editor is therefore not covered on Windows:
-  when you touch it, think about Windows by hand (paths, `cp1252` consoles,
-  explicit UTF-8) rather than trusting the matrix.
-- `pip-audit -r requirements.lock.txt --strict`, and Dependabot proposes
+- `pytest` on Ubuntu with Python 3.11, 3.12 and 3.13. macOS and Windows are
+  paused in `ci.yml` to save runner minutes, so nothing checks them: the Windows
+  leg would run the engine only, because the editor tests stop the server with
+  `SIGTERM`. When you touch the editor, think about Windows by hand (paths, `cp1252` consoles,
+  explicit UTF-8).
+- `pip-audit --strict` on both the main and the geo lock. An advisory may be
+  ignored only by ID, in `ci.yml`, with the reason and when to drop it, and only
+  with the owner's agreement. Dependabot proposes
   upgrades weekly (`pillow` and `pypdf` grouped on their own: both parse
   untrusted binary input).
+- `hooks` runs `pre-commit` (both stages). Moving a line in a file that
+  `.secrets.baseline` pins a false positive to fails it: refresh the baseline.
+- `ci-ok` fails unless every other required job succeeded.
 - Coverage has a floor of 80% (`pyproject.toml`); it exists to notice a module
   losing its tests, not as a target.
 - `ruff` is configured for real mistakes only — undefined names, unused
@@ -91,13 +96,18 @@ What CI does beyond that, so a green run here is not a surprise there:
   `requirements.txt` allow. It does not run on pull requests, so a dependency
   release never turns your change red.
 
-After changing either requirements file, regenerate both locks:
+`reverse-geocoder` has its own requirements file and lock: it builds from source
+where it has no wheel, and a failed build inside the main resolution left pip
+installing nothing at all. After changing any requirements file, regenerate all
+three locks:
 
 ```bash
 pip install uv
 uv pip compile requirements.txt --universal --python-version 3.11 -o requirements.lock.txt
 uv pip compile requirements-dev.txt --universal --python-version 3.11 \
     -c requirements.lock.txt -o requirements-dev.lock.txt
+uv pip compile requirements-geo.txt --universal --python-version 3.11 \
+    -c requirements.lock.txt -o requirements-geo.lock.txt
 ```
 
 Each test file also runs alone, which is quicker while working on one area:
