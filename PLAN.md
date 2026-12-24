@@ -394,9 +394,10 @@ the pixels and say why, instead of failing at export.
   fold. Real photos fill the other pages.
 - **Section dividers are solid ink with white type.** Doubles as a black density
   test on Fuji Crystal Archive.
-- **Fonts:** Charter for display and captions, Carlito for utility text. Must be
-  vendored as WOFF2 before production — a font substitution on a Docker rebuild
-  silently reflows every caption.
+- **Fonts:** Source Serif 4 for display and captions, Carlito for utility text,
+  vendored as WOFF2 in `phase0/assets/fonts/` and embedded in every render. A
+  font substitution silently reflows every caption. Charter, the first choice,
+  may not be freely redistributed.
 
 ## Known risks
 
