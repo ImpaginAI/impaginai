@@ -119,6 +119,9 @@ python phase1/tests/test_e2e.py     # CLI + editor server against a fake model
 python phase1/tests/test_ui.py      # the editor in Chromium: load, describe, design, book, settings
 ```
 
+- The files can run at the same time, which takes the suite down to its slowest
+  file (`test_e2e.py`). Give each its own `TMPDIR`, because `test_loop.py` writes
+  to a fixed folder there, and its own `COVERAGE_FILE`, then `coverage combine`.
 - `test_e2e.py` drives the phase-2 editor over HTTP; nothing calls a real model
   (`phase1/tests/fake_model.py`).
 - `test_loop.py` needs `reverse_geocoder`, which may fail to build in some
@@ -267,3 +270,5 @@ step of every task, before you open the pull request.
   that macOS is paused as well as Windows.
 - **2026-12-24** — The Docker image: where it lives, how it is checked, and the
   loopback flag's condition.
+- **2026-12-24** — Running the test files side by side, noted while checking the
+  public launch plan.
