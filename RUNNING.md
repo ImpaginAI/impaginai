@@ -326,38 +326,36 @@ albums/sardinien/
 Deleting `derivatives/` and `renders/` is always safe — they are rebuilt.
 Deleting `annotations.json` means paying for the vision pass again.
 
-## Running it as a service
+## Running it in Docker
 
-For a homelab box, one container, started once and left alone:
-
-```dockerfile
-FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
-      libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 \
-      fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
-COPY requirements.lock.txt requirements-geo.lock.txt ./
-RUN pip install --no-cache-dir -r requirements.lock.txt && playwright install chromium
-# Place names are optional: install them in their own layer so a failed build
-# costs place names and not the image.
-RUN pip install --no-cache-dir -r requirements-geo.lock.txt \
-    && python -c "import reverse_geocoder as rg; rg.search([(47.4, 8.6)])" \
-    || echo "no offline place names in this image"
-COPY . .
-EXPOSE 8000
-CMD ["python","phase2/server.py","--album","/data/album","--photos","/data/photos","--host","0.0.0.0"]
-```
+The image is not published yet, so build it from your clone:
 
 ```bash
 docker build -t impaginai .
-docker run -p 8000:8000 -v /srv/albums/sardinien:/data \
-  -e ANTHROPIC_API_KEY=sk-ant-... impaginai
+mkdir -p impaginai-data/albums impaginai-data/config impaginai-data/photos
+docker run -d --name impaginai --restart unless-stopped \
+  --user "$(id -u):$(id -g)" \
+  -p 127.0.0.1:8000:8000 \
+  -v "$PWD/impaginai-data:/data" \
+  impaginai --published-on-loopback
 ```
 
-Put your photographs in `/srv/albums/sardinien/photos`. Behind Traefik it is an
-ordinary HTTP service — no websocket, no build step, so a plain router rule is
-enough.
+Open <http://localhost:8000>. Albums are made in `impaginai-data/albums`, and a
+key you save in Settings goes to `impaginai-data/config/keys.json`. Put your
+photographs under `impaginai-data/photos`, or drop them into the editor. To use
+a folder you already have, add `-v "$HOME/Pictures:/data/photos"` (it must be
+writable: turns and captions are saved beside the photographs). On Windows,
+leave out the `--user` line.
+
+**Keep `127.0.0.1:` in front of the port.** The editor has no login.
+`--published-on-loopback` tells it that only this computer can reach the port,
+so it lets you edit settings and answers only to `localhost`. It cannot check
+that for itself: with `-p 8000:8000` and this flag, anyone on your network can
+use your key and your photographs. Without the flag, keys, folders and uploads
+are locked. Other containers on the same Docker network can reach the port too.
+
+A model running on the same computer is not at `localhost` from inside the
+container; give its address with `--base-url`.
 
 ## Fonts, and why a rebuild can change your book
 
@@ -366,7 +364,7 @@ system has. **A font substitution silently reflows every caption**, so a book
 rendered on your laptop and re-rendered in Docker can differ. Render your final
 print files in the same place every time, or vendor real WOFF2 files into
 `phase0/assets/fonts/` and reference them with `@font-face`. The Docker image
-above installs DejaVu so that something predictable is always present.
+has only the fonts that come with its browser's libraries.
 
 ## Choosing the model
 

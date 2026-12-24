@@ -2087,6 +2087,10 @@ def main():
     ap.add_argument("--allow-remote-settings", action="store_true",
                     help="allow API keys, folders and uploads from the editor even when it "
                          "listens on a non-local address")
+    ap.add_argument("--published-on-loopback", action="store_true",
+                    help="for a container: listen on --host but behave as on this machine "
+                         "(settings editable, only requests addressed to localhost answered). "
+                         "Safe only if the port is published to 127.0.0.1")
     ap.add_argument("--browse-root", type=Path, default=None,
                     help="the folder browser starts here and cannot leave it "
                          "(default: your home folder)")
@@ -2116,7 +2120,7 @@ def main():
     elif args.offline_places:
         pinned["online_places"] = False
         pinned["precise_places"] = False
-    local = args.host in ("127.0.0.1", "localhost", "::1")
+    local = args.published_on_loopback or args.host in LOOPBACK_HOSTS
     STATE.update(args=args, pinned=pinned, lab_paths=lab_paths, album=None,
                  models_locked_by=models_locked_by(args),
                  local=local,
@@ -2140,7 +2144,12 @@ def main():
     if not R.browser_ready():
         # Said now, at the start, and not as a failed job after the first design.
         print("\n  " + R.BROWSER_MISSING.replace("\n", "\n  "))
-    print(f"\n  Open  http://{args.host}:{args.port}\n")
+    if not local:
+        print("\n  There is no login: anyone who can reach this port can use the editor.")
+    if args.published_on_loopback:
+        print(f"\n  Open  http://localhost:{args.port}  (or the port you published it on)\n")
+    else:
+        print(f"\n  Open  http://{args.host}:{args.port}\n")
 
     import uvicorn
 

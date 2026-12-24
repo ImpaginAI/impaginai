@@ -74,6 +74,11 @@ them are welcome as discussion, not as findings:
   store too. Do not do this on a network you do not control. Adding a token
   for non-local binds is planned — see
   `docs/plans/software-hardening.md` (W5).
+- **`--published-on-loopback` trusts how the port was published.** It is for
+  the Docker image: the editor listens on every address inside the container
+  and relies on Docker publishing the port to `127.0.0.1` only, as
+  `RUNNING.md` shows. Publishing it more widely with this flag is the same as
+  having no protection.
 - **No sandbox between you and your own album.** The editor's folder browser
   is meant to let you choose any folder you can read.
 - A model provider sees the photographs and captions you send it. Which
