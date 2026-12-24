@@ -9,7 +9,10 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 COPY requirements.lock.txt requirements-geo.lock.txt ./
 # The browser and its system libraries, matched to the locked Playwright.
-RUN pip install -r requirements.lock.txt \
+# libatomic1 first: the Node inside Playwright needs it to run at all, and the
+# slim base does not have it.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install -r requirements.lock.txt \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
 RUN pip install -r requirements-geo.lock.txt \
