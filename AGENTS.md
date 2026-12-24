@@ -257,3 +257,6 @@ step of every task, before you open the pull request.
   clean `venv` for `reverse-geocoder`, and matching Playwright to a browser
   that is already on the machine. Main's newer `fullness.py` and `clips.py`
   bullets were folded into the map above when the merge was resolved.
+- **2026-12-23** — Hardening Block 1 (#36, merged through #47): the third lock
+  for the geocoder, the audit-ignore rule, the `hooks` and `ci-ok` jobs, and
+  that macOS is paused as well as Windows.
