@@ -1,6 +1,6 @@
 # Plan: the first release, v0.1.0
 
-Status: **agreed scope. Step 1 is done; step 2 is next.**
+Status: **agreed scope. Step 1 is done; step 2 is in review.**
 
 ## Decided
 
@@ -86,7 +86,7 @@ clone.
 ### 6. Release
 
 - A workflow on `v*` tags: run CI's checks, build the image, smoke-test it,
-  push it to `ghcr.io/zioalex/impaginai`, create the GitHub release as a
+  push it (amd64 and arm64) to `ghcr.io/zioalex/impaginai`, create the GitHub release as a
   pre-release.
 - Owner: branch protection on `main` requiring `ci-ok`, secret scanning with
   push protection, private vulnerability reporting, a repository description

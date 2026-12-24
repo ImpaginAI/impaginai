@@ -159,6 +159,8 @@ one is a regression even when the tests stay green.
   `Origin` and `Sec-Fetch-Site` on every request; there is no login, so reaching
   the port is the permission. Keep that middleware in front of new routes, and
   do not describe `--host 0.0.0.0` as safe: it still has no authentication.
+  `--published-on-loopback` (the Docker image) is safe only with the port
+  published to `127.0.0.1`: keep that in every `docker run` you write down.
 - **Uploads are streamed with a byte counter and a pixel limit.** Don't read a
   body into memory before checking its size, and don't disable Pillow's
   decompression-bomb guard.
@@ -198,6 +200,9 @@ one is a regression even when the tests stay green.
   (`safeio.py`), tests, and the committed synthetic `demo_photos/`.
 - `phase2/` the editor: `server.py` (FastAPI) and `static/index.html` (one
   page, no build step, works offline).
+- `Dockerfile` (run as `RUNNING.md` says; `tools/docker_smoke.py` checks the
+  built image, in CI too). `.dockerignore` lists what goes in: a new top-level
+  folder the program needs must be added there.
 - `presets/` model presets; `models.example.yaml` the template for a local
   model file.
 
@@ -260,3 +265,5 @@ step of every task, before you open the pull request.
 - **2026-12-23** — Hardening Block 1 (#36, merged through #47): the third lock
   for the geocoder, the audit-ignore rule, the `hooks` and `ci-ok` jobs, and
   that macOS is paused as well as Windows.
+- **2026-12-24** — The Docker image: where it lives, how it is checked, and the
+  loopback flag's condition.

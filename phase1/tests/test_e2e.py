@@ -93,7 +93,8 @@ class Editor:
     """The phase-2 server as a subprocess, driven over its HTTP API."""
 
     def __init__(self, album: Path | None, models: Path | None, log: Path,
-                 env_extra: dict | None = None, photos: Path | None | str = "default"):
+                 env_extra: dict | None = None, photos: Path | None | str = "default",
+                 extra_args: tuple = ()):
         if photos == "default":
             photos = PHOTOS      # read at call time: a caller may point PHOTOS elsewhere
         self.port = free_port()
@@ -104,7 +105,7 @@ class Editor:
              *(["--photos", str(photos), "--captions", str(CAPTIONS)] if album and photos else []),
              "--format", "21x21",
              "--no-geocode", *(["--models", str(models)] if models else []),
-             "--port", str(self.port)],
+             "--port", str(self.port), *extra_args],
             stdout=log.open("w"), stderr=subprocess.STDOUT, env={**env(), **(env_extra or {})})
         self.wait(lambda: self.get("/api/album") is not None, 90, "the editor did not start")
 
@@ -668,6 +669,26 @@ def main() -> int:
         finally:
             ed4.stop()
         print("albums: welcome, folder browser in its root, new/open/recent, uploads, reopen: ok")
+
+        # as in the container: every address listened on, the port published to
+        # loopback only. Settings stay editable and the Host check stays on.
+        for flags, editable, foreign in ((("--published-on-loopback",), True, 403),
+                                         ((), False, None)):
+            ed5 = Editor(None, None, tmp / "editor5.log", env_extra=lib_env,
+                         extra_args=("--host", "0.0.0.0", *flags))
+            try:
+                assert ed5.get("/api/albums")["files_editable"] is editable, flags
+                req = urllib.request.Request(f"http://127.0.0.1:{ed5.port}/api/album",
+                                             headers={"Host": "evil.example"})
+                try:
+                    urllib.request.urlopen(req, timeout=10).read()
+                    code = None
+                except urllib.error.HTTPError as exc:
+                    code = exc.code
+                assert code == foreign, (flags, code)
+            finally:
+                ed5.stop()
+        print("published on loopback: settings editable, foreign Host refused: ok")
 
         # the keys never reach a file the editor writes, nor its output
         leaks = []

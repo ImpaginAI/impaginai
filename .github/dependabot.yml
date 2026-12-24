@@ -18,3 +18,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+  # The base image is pinned by digest in the Dockerfile.
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly

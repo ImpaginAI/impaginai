@@ -1,0 +1,22 @@
+# Only what the program needs goes into the image: an album, a photograph of
+# the user's or a key lying in the working folder must never end up in it.
+*
+!phase0
+!phase1
+!phase2
+!presets
+!docker
+!LICENSE
+!COMMERCIAL.md
+!models.example.yaml
+!requirements.lock.txt
+!requirements-geo.lock.txt
+**/__pycache__
+**/*.py[cod]
+**/out
+**/renders
+**/derivatives
+**/albums
+phase0/photos
+phase1/photos
+phase1/tests

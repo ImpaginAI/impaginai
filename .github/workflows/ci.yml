@@ -186,6 +186,17 @@ jobs:
         run: python -c "import reverse_geocoder as rg; rg.search([(47.4, 8.6)])"
       - run: pytest
 
+  # The image builds from the locks and works the way RUNNING.md runs it: the
+  # browser is there, the data folder is writable, a foreign Host is refused.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t impaginai .
+      - run: python3 tools/docker_smoke.py impaginai
+      - run: docker images impaginai --format 'image size {{.Size}}' >> "$GITHUB_STEP_SUMMARY"
+
   # The single required check. It fails if any job above it did not succeed,
   # including one that was skipped or cancelled, so "green" cannot mean
   # "never ran". A skip is tolerable only when it is a decision recorded in
@@ -195,7 +206,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [audit, lint, hooks, test, test-windows]
+    needs: [audit, lint, hooks, test, test-windows, image]
     steps:
       - name: Every job succeeded
         env:
