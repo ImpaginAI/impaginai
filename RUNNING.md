@@ -357,14 +357,13 @@ are locked. Other containers on the same Docker network can reach the port too.
 A model running on the same computer is not at `localhost` from inside the
 container; give its address with `--base-url`.
 
-## Fonts, and why a rebuild can change your book
+## Fonts
 
-The stylesheet asks for Charter and Carlito and falls back to whatever the
-system has. **A font substitution silently reflows every caption**, so a book
-rendered on your laptop and re-rendered in Docker can differ. Render your final
-print files in the same place every time, or vendor real WOFF2 files into
-`phase0/assets/fonts/` and reference them with `@font-face`. The Docker image
-has only the fonts that come with its browser's libraries.
+A book is set in Source Serif 4 (titles, captions) and Carlito (place names,
+labels). Both ship in `phase0/assets/fonts/` and are embedded in every render,
+so your laptop and the Docker image lay out the same book. Characters they do
+not have (Chinese, Japanese, Arabic, emoji and others) come from whatever the
+machine has: render a book that uses them where you will make the print files.
 
 ## Choosing the model
 

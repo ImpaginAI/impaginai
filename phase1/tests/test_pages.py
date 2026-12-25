@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -1545,6 +1546,27 @@ def precise_places():
     assert ua and "impaginai" in ua, "the usage policy asks for an identifying User-Agent"
     assert t2 - t1 >= 0.29, f"two requests {t2 - t1:.2f}s apart"
     print("precise place names: ok")
+
+
+def test_the_book_is_set_in_its_own_fonts():
+    """A font the machine happens to have, or lacks, reflows every caption.
+    Latin, Greek and Cyrillic text in both faces must come out of the PDF in
+    the two fonts that ship with the program and in nothing else."""
+    from pypdf import PdfReader
+
+    words = "Ägypten łódź Ελλάδα Київ Việt"
+    html = (f"<!doctype html><meta charset=utf-8><style>{R.stylesheet()}</style>"
+            f"<div class=sheet style=width:200mm;height:100mm><p class=tb>{words}</p><p class=caption>{words}</p>"
+            f"<p class=stamp>{words}</p></div>")
+    with tempfile.TemporaryDirectory() as td:
+        pdf = Path(td) / "t.pdf"
+        R.render_pdf(html, Path(td) / "t.html", pdf)
+        names = set()
+        for page in PdfReader(pdf).pages:
+            for font in page["/Resources"]["/Font"].values():
+                names.add(str(font.get_object()["/BaseFont"]).split("+")[-1])
+    assert any("SourceSerif" in n for n in names) and any("Carlito" in n for n in names), names
+    assert all("SourceSerif" in n or "Carlito" in n for n in names), names
 
 
 if __name__ == "__main__":

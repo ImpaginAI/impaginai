@@ -19,8 +19,10 @@ register marks are emitted anywhere.
 from __future__ import annotations
 
 import argparse
+import base64
 import io
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -451,6 +453,23 @@ def canvas_html(sp, rendered, g: Geometry, photo_paths: dict[str, Path], window:
     return "".join(parts)
 
 
+def stylesheet() -> str:
+    """The album stylesheet with its fonts inside it.
+
+    Embedded as data URLs: the page is a file in the album's folder, and a
+    font it had to fetch from somewhere else could be refused or missing, which
+    Chromium answers by setting the book in another font without a word.
+    """
+    folder = ASSETS / "fonts"
+
+    def inline(m: re.Match) -> str:
+        data = base64.b64encode((folder / m.group(1)).read_bytes()).decode("ascii")
+        return f"url(data:font/woff2;base64,{data})"
+
+    fonts = re.sub(r"url\(([\w-]+\.woff2)\)", inline, (folder / "fonts.css").read_text(encoding="utf-8"))
+    return fonts + (ASSETS / "style.css").read_text(encoding="utf-8")
+
+
 def build_inner_html(
     layout: Layout, g: Geometry, photo_paths: dict[str, Path], css: str
 ) -> tuple[str, list[int]]:
@@ -607,6 +626,16 @@ def browser_ready() -> bool:
         return False
 
 
+def wait_until_drawn(page) -> None:
+    """Every photograph and every font is in before the page is captured."""
+    page.wait_for_function(
+        "Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"
+    )
+    # load() rejects for a face that cannot be read, so a damaged font file
+    # stops the render instead of quietly changing the book.
+    page.evaluate("Promise.all(Array.from(document.fonts, f => f.load())).then(() => true)")
+
+
 def render_pdf(html: str, html_path: Path, pdf_path: Path) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -618,9 +647,7 @@ def render_pdf(html: str, html_path: Path, pdf_path: Path) -> None:
         browser = launch_browser(p)
         page = browser.new_page()
         page.goto(html_path.resolve().as_uri(), wait_until="load")
-        page.wait_for_function(
-            "Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"
-        )
+        wait_until_drawn(page)
         page.pdf(
             path=str(pdf_path),
             print_background=True,
@@ -650,9 +677,7 @@ def render_jpegs(html: str, html_path: Path, out_dir: Path, dpi: int = 150,
             scale = dpi / 96.0
         page = browser.new_page(device_scale_factor=scale)
         page.goto(html_path.resolve().as_uri(), wait_until="load")
-        page.wait_for_function(
-            "Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"
-        )
+        wait_until_drawn(page)
         page.add_style_tag(content="body{margin:0} .sheet{margin:0}")
         sheets = page.query_selector_all(".sheet")
         if thumb_px and sheets:
@@ -661,9 +686,7 @@ def render_jpegs(html: str, html_path: Path, out_dir: Path, dpi: int = 150,
             page.close()
             page = browser.new_page(device_scale_factor=browser_scale)
             page.goto(html_path.resolve().as_uri(), wait_until="load")
-            page.wait_for_function(
-                "Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"
-            )
+            wait_until_drawn(page)
             sheets = page.query_selector_all(".sheet")
         for i, el in enumerate(sheets, 1):
             f = out_dir / f"page-{i:03d}.jpg"
@@ -680,8 +703,6 @@ def drawn_widths_pt(page) -> list[float]:
     XObject, so `w` is the drawn width. Reading it back is the only way to prove
     the PDF contains what we intended rather than a silently scaled copy.
     """
-    import re
-
     try:
         data = page.get_contents().get_data().decode("latin-1", "ignore")
     except Exception:
@@ -782,7 +803,7 @@ def main() -> int:
         print("\nrefusing to render: fix the errors above")
         return 1
 
-    css = (ASSETS / "style.css").read_text(encoding="utf-8")
+    css = stylesheet()
     mode = "proof" if args.command == "proof" or (args.command == "jpeg" and args.dpi <= 150) else "print"
     print(f"\nbuilding {mode} derivatives...")
     photo_paths = build_derivatives(layout, photos, g, mode, args.out.resolve() / "derivatives")

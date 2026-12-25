@@ -1,6 +1,6 @@
 # Plan: the first release, v0.1.0
 
-Status: **agreed scope. Step 1 is done; step 2 is in review.**
+Status: **agreed scope. Steps 1 and 2 are done; step 3 is in review.**
 
 ## Decided
 

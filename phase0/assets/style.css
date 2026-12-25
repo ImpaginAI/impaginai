@@ -6,21 +6,22 @@
  * file owns everything else: type, colour, caption treatment. It is the file
  * to iterate on after seeing printed output.
  *
- * Type direction: a transitional serif (Charter) carries titles and captions,
- * a humanist sans sets the small utility text — place names, folios, chart
- * labels. Captions are set small and tracked, sitting on a consistent baseline
- * below the image rather than floating; the album's only real ornament is the
- * uppercase tracked eyebrow that names the place. The photographs are the
- * design. Everything here stays quiet.
+ * Type direction: a transitional serif (Source Serif 4) carries titles and
+ * captions, a humanist sans (Carlito) sets the small utility text — place
+ * names, folios, chart labels. Captions are set small and tracked, sitting on
+ * a consistent baseline below the image rather than floating; the album's only
+ * real ornament is the uppercase tracked eyebrow that names the place. The
+ * photographs are the design. Everything here stays quiet.
  *
- * TODO before production: vendor real WOFF2 files into assets/fonts and
- * reference them with @font-face. System fonts are not reproducible across
- * a Docker rebuild, and a font substitution silently reflows every caption.
+ * Both fonts ship in assets/fonts and render.stylesheet() embeds them, so a
+ * book is the same on every machine. The fallbacks are only for characters
+ * they do not have. Only weight 400 is shipped: add the file before using
+ * another weight, or Chromium fakes it.
  */
 
 :root {
-  --font-display: "Charter", "Bitstream Charter", "Source Serif 4", Georgia, serif;
-  --font-caption: "Carlito", "Source Sans 3", "Helvetica Neue", sans-serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-caption: "Carlito", sans-serif;
   --ink: #141414;
   --ink-soft: #6e6e6e;
   --paper: #ffffff;
