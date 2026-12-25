@@ -72,7 +72,7 @@ pydantic==2.14.4
     #   fastapi
 pydantic-core==2.50.5
     # via pydantic
-pypdf==7.2.0
+pypdf==7.4.2
     # via -r requirements.txt
 pyyaml==6.0.5
     # via -r requirements.txt
@@ -82,6 +82,7 @@ starlette==1.11.2
     # via fastapi
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
+    #   anthropic
     #   httpcore2
     #   httpx2
 typing-extensions==4.16.0
