@@ -119,6 +119,9 @@ python phase1/tests/test_e2e.py     # CLI + editor server against a fake model
 python phase1/tests/test_ui.py      # the editor in Chromium: load, describe, design, book, settings
 ```
 
+- The files can run at the same time, which takes the suite down to its slowest
+  file (`test_e2e.py`). Give each its own `TMPDIR`, because `test_loop.py` writes
+  to a fixed folder there, and its own `COVERAGE_FILE`, then `coverage combine`.
 - `test_e2e.py` drives the phase-2 editor over HTTP; nothing calls a real model
   (`phase1/tests/fake_model.py`).
 - `test_loop.py` needs `reverse_geocoder`, which may fail to build in some
@@ -222,6 +225,8 @@ one is a regression even when the tests stay green.
 - `docs/plans/*.md` — agreed plans, with a status line at the top. Update the
   status as you build; the "Decided" table is the owner's answers and is not
   yours to change.
+- `docs/research/*.md` — dated findings from outside the code (market, labs,
+  hosting) with their sources. Plans cite them; prices go stale, so re-check.
 - `docs/reviews/*.md` — dated audits. Don't rewrite one; add a new dated file,
   or a status note under the finding, as the November review does.
 - `CONTRIBUTING.md`, `CLA.md`, `COMMERCIAL.md`, `LICENSE` — AGPL-3.0 for
@@ -270,4 +275,7 @@ step of every task, before you open the pull request.
   that macOS is paused as well as Windows.
 - **2026-12-24** — The Docker image: where it lives, how it is checked, and the
   loopback flag's condition.
+- **2026-12-24** — Running the test files side by side, noted while checking the
+  public launch plan.
 - **2026-12-24** — The bundled fonts rule.
+- **2026-12-25** — `docs/research/` and what it is for.

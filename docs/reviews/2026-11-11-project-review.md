@@ -125,6 +125,10 @@ users contribute them freely. Register a real name and domain —
 
 ### Where the money is, in order
 
+> **Status, 25 December:** families first, with the printed book as the main
+> product and the file as the smaller one. Whether a subscription fits is open. See
+> [`docs/plans/public-launch.md`](../plans/public-launch.md).
+
 1. **Print orders.** The book costs CHF 40–100; the model costs cents. Connect
    a print-on-demand API (Gelato, Prodigi, Cloudprinter, Peecho, Blurb — check
    current terms) or lab affiliate programmes and take a margin per order. It
