@@ -5,6 +5,8 @@
   (`/app/COMMERCIAL.md`).
 - The lab specifications in `/app/phase0/labs/`: Apache-2.0
   (`/app/phase0/labs/LICENSE`).
+- Source Serif 4 and Carlito: SIL Open Font License 1.1
+  (`/app/phase0/assets/fonts/LICENSE-*.txt`).
 - reverse-geocoder: LGPL, installed unmodified from PyPI; its settlement data
   comes from GeoNames (https://www.geonames.org), CC BY 4.0.
 - Place lists downloaded at run time come from GeoNames (CC BY 4.0) and

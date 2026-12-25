@@ -174,6 +174,9 @@ one is a regression even when the tests stay green.
 - **An error a non-programmer sees is an instruction, not a traceback.** "The
   renderer's browser is missing or out of date, run `playwright install
   chromium`" beats a stack trace. No album open is a 409 with a sentence.
+- **Set type only in the bundled fonts** (`phase0/assets/fonts/`, through
+  `render.stylesheet()`): a font taken from the machine reflows every caption.
+  Only weight 400 is shipped.
 - **URL-encode file names in generated HTML.** `Sommer #3.jpg` stalled the
   renderer for 30 seconds and then failed.
 - **Don't add another hardcoded model id, price or context limit.** They are
@@ -272,3 +275,4 @@ step of every task, before you open the pull request.
   loopback flag's condition.
 - **2026-12-24** — Running the test files side by side, noted while checking the
   public launch plan.
+- **2026-12-24** — The bundled fonts rule.

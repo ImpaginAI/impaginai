@@ -89,6 +89,16 @@ def main(image: str) -> int:
         assert pdf.read_bytes().startswith(b"%PDF"), "no PDF"
         print("a PDF is rendered: ok")
 
+        # The same two fonts as on any other machine, not the container's own.
+        fonts = docker("exec", name, "python", "-c",
+                       "from pypdf import PdfReader\n"
+                       "r = PdfReader('/data/albums/render/inner-proof.pdf')\n"
+                       "for p in r.pages:\n"
+                       "    for f in p['/Resources'].get('/Font', {}).values():\n"
+                       "        print(f.get_object()['/BaseFont'].split('+')[-1])").split()
+        assert fonts and all(f.startswith(("SourceSerif4", "Carlito")) for f in fonts), set(fonts)
+        print("the book is set in its own fonts: ok")
+
         assert docker("image", "inspect", "-f", "{{.Config.User}}", image) == "1000:1000"
         # Nothing of a developer's went into the image.
         docker("exec", name, "sh", "-c", "test ! -e /app/phase1/tests && test ! -e /app/.git")
