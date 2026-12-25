@@ -17,6 +17,7 @@ here, not repeated.
 | Where the service code lives | A **separate private repository**; it exists and is empty. |
 | Where it runs | Managed Kubernetes. **Exoscale is tried first.** |
 | Who sells | The owner in person for now, in Zurich. A company if there are good reasons. |
+| Where we sell | The file worldwide. The printed book in Switzerland, and **in the EU at the same time if two conditions are met**; see "Where we sell". |
 
 ## The plan in short
 
@@ -308,21 +309,35 @@ differ in paperwork, so they open at different speeds:
 | | From when the website opens | Why |
 |---|---|---|
 | **File** | Worldwide | A merchant of record becomes the seller and handles foreign VAT. It costs about 0.40 more per file in fees; with 19% VAT inside the 9.90, about 6.90 is left instead of 8.90. |
-| **Printed book** | Switzerland, then the EU, then others | Nobody takes this over for us. A book printed in the EU for an EU customer probably needs a VAT registration in the country it ships from. A forum post puts that at €5,000–6,000 a year, which is the margin on about 400 books. |
+| **Printed book** | Switzerland, and the EU if the two conditions below are met; then others | Nobody was found who takes this over for us. A book printed in the EU for an EU customer probably needs a VAT registration in the country it ships from. |
 
 Selling to EU customers at all, files included, also needs an EU data-protection
 representative (about CHF 600 a year), and consent before a download starts so
 that it cannot be returned after use. Printed books with the customer's own
 photographs are generally exempt from the 14-day return.
 
-**The printed book opens in the EU** when Swiss sales show a margin that pays for
-the registration, or earlier if the print partner can be the seller there. Ask
-Prodigi. A tax adviser confirms this section before stage 5.
+**The printed book opens in the EU together with Switzerland** if, by then:
+
+1. the first ten Swiss books arrived in good quality and people paid the real
+   price; and
+2. the yearly cost of selling books in the EU is covered by the margin on about
+   50 books: roughly €700 at a price of €55, or €1,500 at €75.
+
+Otherwise Switzerland opens first, and the EU follows once sales cover the cost.
+The only figure so far, €5,000–6,000 a year from a forum post, would fail the
+second condition: it is the margin on about 400 books at €55, or 170–200 at €75.
+A real quote may be much lower.
+
+Two questions settle it. Ask both during stage 3:
+
+- **A tax adviser:** a Swiss seller has books printed in the EU and shipped to EU
+  consumers. What is needed, what does it cost a year, and does one registration
+  cover sales to every EU country?
+- **Prodigi:** can you be the seller to the EU customer, or handle the VAT?
 
 ## Questions for the owner
 
-1. **Sell the file worldwide, and the printed book in Switzerland first?**
-   Proposed: yes. See "Where we sell".
+None open.
 
 ## Not verified
 
