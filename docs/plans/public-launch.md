@@ -119,7 +119,7 @@ Sizes are relative: S, M, L. One pull request per row.
 
 | # | What | Size |
 |---|---|---|
-| 1.1 ✔ | Vendor the fonts (`first-release.md` step 3). Done in #53. | S |
+| 1.1 ✔ | Vendor the fonts (`first-release.md` step 3). Done in https://github.com/zioalex/impaginai/pull/53. | S |
 | 1.2 | Ten real albums on the real model, from at least five households, with their consent. Record cost, number of revisions, and "would you order this?" | owner, M |
 | 1.3 | Compare model mixes on those albums: best everywhere, cheap annotation, cheap everything. Decides what a free user may be shown. | S |
 | 1.4 | Print the calibration book at Saal, measure it, replace the `VERIFY` values. | owner, S |
@@ -242,7 +242,7 @@ places each order by hand.
 - **Prodigi** lists a [layflat book](https://www.prodigi.com/products/books-and-magazines/layflat-photo-book/)
   with a print API: 21 × 21 and 29.7 × 29.7 cm, from £17.53 wholesale. A
   large Popsa hardcover is reported from €49, so there may be room. Delivery to Switzerland, customs and paper are **not
-  confirmed**; #18 asks the same questions of other labs.
+  confirmed**; https://github.com/zioalex/impaginai/issues/18 asks the same questions of other labs.
 - Saal: no ordering API was found. It stays the choice for people who upload
   the PDF themselves.
 - **We are the seller of a physical product:** returns, damaged parcels and
