@@ -225,6 +225,8 @@ one is a regression even when the tests stay green.
 - `docs/plans/*.md` — agreed plans, with a status line at the top. Update the
   status as you build; the "Decided" table is the owner's answers and is not
   yours to change.
+- `docs/research/*.md` — dated findings from outside the code (market, labs,
+  hosting) with their sources. Plans cite them; prices go stale, so re-check.
 - `docs/reviews/*.md` — dated audits. Don't rewrite one; add a new dated file,
   or a status note under the finding, as the November review does.
 - `CONTRIBUTING.md`, `CLA.md`, `COMMERCIAL.md`, `LICENSE` — AGPL-3.0 for
@@ -276,3 +278,4 @@ step of every task, before you open the pull request.
 - **2026-12-24** — Running the test files side by side, noted while checking the
   public launch plan.
 - **2026-12-24** — The bundled fonts rule.
+- **2026-12-25** — `docs/research/` and what it is for.

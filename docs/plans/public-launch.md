@@ -1,6 +1,7 @@
 # Plan: ImpaginAI for the public
 
-Status: **proposed, 24 December 2026.** The "Decided" table is the owner's
+Status: **proposed; revised 25 December 2026** after the owner's answers and the
+[market, hosting and company research](../research/2026-12-25-market-hosting-company.md). The "Decided" table is the owner's
 answers. Everything else is a proposal, and the open questions are at the end.
 Follows [`first-release.md`](first-release.md); its remaining steps are used
 here, not repeated.
@@ -10,9 +11,12 @@ here, not repeated.
 | Question | Answer |
 |---|---|
 | How the public uses it | **All three:** the self-hosted app stays free and complete, a paid AI gateway serves it, and a website opens it to everyone. |
-| What is sold | **Both:** pay once per book, or subscribe. |
+| What is sold | **The printed book, and also the file alone.** Per book or by subscription was the first answer; the owner is no longer sure, so the price is what stage 3 tests. |
 | Who it is for first | **Families and travellers.** |
-| What is proven today | **Nothing yet:** no real album designed by a real model, no book printed. |
+| What is proven today | **Nothing yet.** The owner is testing the first real design. |
+| Where the service code lives | A **new private repository**, created by the owner. |
+| Where it runs | Managed Kubernetes; Azure was the first idea, other providers are open. |
+| Who sells | The owner in person for now, in Zurich. A company if there are good reasons. |
 
 ## The plan in short
 
@@ -22,7 +26,8 @@ here, not repeated.
 4. **Open the gateway:** accounts, payment, metered AI. The self-hosted app is
    its first customer.
 5. **Open the website** on the same accounts, payment and gateway.
-6. **Sell the printed book.** Probably what families want to pay for most.
+6. **Automate the printed book.** It is the main product from stage 3 on, first
+   ordered by hand.
 
 Each stage ends in a gate. If a gate fails, the next stage does not start.
 
@@ -31,7 +36,6 @@ Each stage ends in a gate. If a gate fails, the next stage does not start.
 | Finding | Evidence |
 |---|---|
 | The pages look sparse. | The test album rendered for this plan: 39% of an average page empty, 4 of 24 pages blank, captions tiny. It is a hand-written fixture, not a model's design, so it shows the floor, not the usual result. |
-| Fonts depend on the machine. | `phase0/assets/style.css` still has the TODO; the render above fell back to a generic serif. |
 | There is no web album. | `README.md` promises one in its first paragraph; no code makes it. |
 | Phones are an afterthought. | There is a small-screen layout (`phase2/static/index.html`), but the browser test only runs at desktop size and uploads cannot resume after a dropped connection. Phones are where the photographs are. |
 | The editor speaks only English. | Books can be German; the buttons cannot. |
@@ -55,60 +59,57 @@ move a box."*
 
 ## What is free and what is paid
 
-**The rule: charge only for what costs us something each time** (AI, hosting,
-storage, paper). Nothing in the open-source app is removed or locked, and using
-your own key or a local model stays free.
+**People pay for the book, not for the design.** Popsa reports $58 million a
+year from printed books with free design. Swiss photo shops charge CHF 15–20 to
+design one by hand, always with the print. Small AI tools ask $8–20 for a file,
+with no sign yet that many people buy. Sources are in the
+[research](../research/2026-12-25-market-hosting-company.md).
 
-A **premium request** is a unit people understand: a *design* (the whole album
-planned) or a *revision* (one comment applied). Never tokens. Failed requests
-and our own schema retries are not counted.
-
-| | Free | Book, once | Plus, yearly or monthly | Self-hosted, own key |
+| | Free | File | **Printed book** | Self-hosted, own key |
 |---|---|---|---|---|
-| Price (to test) | €0 | **€12** | **€49 a year or €7.90 a month** | €0 |
-| Designs | 1 in total | 5 for that book | 40 a year / 5 a month | no limit |
-| Revisions | 2 | 20 for that book | 160 a year / 20 a month | no limit |
-| Planning model | the best | the best | the best | your choice |
+| Price to test, in Switzerland | 0 | **CHF 9.90** | **CHF 59 delivered** | 0 |
+| Designs by the best model | 1 | 5 for that book | 5 for that book | your choice |
+| Designs by the cheap model | 2 | – | – | your choice |
+| Revisions | 10, cheap model | 20, best | 20, best | no limit |
 | Preview | watermarked | clean | clean | clean |
-| Print-ready PDF and cover | – | yes | every book | yes |
-| Web album link | 30 days | 1 year | while subscribed | export the files |
-| Photographs kept | 30 days | 90 days after export | while subscribed | on your disk |
-| Family adds photos and captions | – | – | yes | – |
+| Print-ready PDF and cover | – | yes | yes | yes |
+| Web album link | 30 days | 1 year | 1 year | export the files |
+| Photographs kept | 30 days | 90 days after export | 90 days after delivery | on your disk |
 
-- **The free design uses the best planning model.** It is the sales pitch; a
-  weak first book loses the customer.
-- **A subscription needs a reason to exist in February.** Families make one or
-  two books a year, so "more requests" alone will be cancelled. What recurs:
-  a *year book* that grows month by month, albums that stay online, and
-  relatives adding photographs and captions. These are new features (stage 5).
-  Until they exist, sell books and offer Plus quietly.
-- **Lead with the yearly price.** A monthly subscriber can make their one book
-  and leave, and small payments lose more to fees.
-- When a subscription ends, albums become read-only and can be downloaded for
-  60 days. Books already paid for are never locked.
+CHF 59 is for 21 × 21 cm layflat, the smallest page count.
+
+- **The rule: charge only for what costs us something each time** (AI, hosting,
+  storage, paper). Nothing in the open-source app is removed or locked.
+- **A premium request** is a *design* or a *revision*, never tokens. Failed
+  requests and our own schema retries are not counted.
+- **Free users do not get "free" models.** Google's free tier is reported not to
+  allow Swiss users, and free models elsewhere may train on the photographs.
+  Cheap paid models cost about $0.02 an album instead. The first design comes
+  from the best model, because it is what sells the book.
+- **Self-hosted users** can buy the CHF 9.90 pack for the gateway: the same
+  designs and revisions, no key to set up.
+- **No subscription at launch.** The only family subscription found, Chatbooks,
+  sells a printed book every month. If ours comes, it should too: for example a
+  year book that fills up month by month and is printed in December.
 
 ### Do the numbers work?
 
-From the README's **estimates** (100 photographs, `cloud-best`): $0.24 per
-design, $0.073 per revision. These were never measured on a real album; stage 1
-does that. Assumes 19% VAT inside the price, a payment fee of 5% + 0.50, and
-$1 = €1. Hosting and support are not included.
+AI costs are the README's **estimates** for 100 photographs, about $0.46 an
+album; stage 1 measures them. Assumes sales in Switzerland below the VAT
+threshold, a card fee of 2.9% + 0.30, and one dollar, euro and franc being equal.
 
-| | Kept after VAT and fee | AI cost if all is used | Left |
-|---|---|---|---|
-| Book, €12 | €8.98 | €2.67 | **€6.32** |
-| Plus, €7.90 a month | €5.74 | €2.67 | **€3.08** |
-| Plus, €49 a year | €38.23 | €21.33 | **€16.89** |
+| | Price | Card fee | Print and delivery | AI | Left |
+|---|---|---|---|---|---|
+| File | 9.90 | 0.59 | – | 0.46 | **about 8.90** |
+| Printed book | 59.00 | 2.01 | 31, of which **10 for delivery is a guess** | 0.46 | **about 25.50** |
 
-**The free tier is the risk.** A free user costs up to $0.39, so about 4.5% of
-them must buy a book just to cover the AI. If Haiku proves good enough for
-annotation and revisions, that falls to $0.15 and about 1.7%. Stage 1 tests
-exactly this with `bench_model.py`.
+A customer who uses every design and revision costs 2.70 in AI instead of 0.46,
+still well covered. A free user costs up to about 0.20. So one free user in 45 must buy a file, or
+one in 130 a printed book, to pay for the AI. A subscription is not needed to
+make this work.
 
-**A PDF alone is a hard sell to families.** Printing it at Saal starts around
-[€75](https://www.saal-digital.de/en/photo-book), so our €12 comes on top,
-while competitors design for free and earn on the print. Hence stage 6, and
-hence asking for money in stage 3 before building anything.
+The print price is Prodigi's published starting price (about €21). The price of
+extra pages and of delivery to Switzerland is unknown, and decides the margin.
 
 ## Stages
 
@@ -118,9 +119,9 @@ Sizes are relative: S, M, L. One pull request per row.
 
 | # | What | Size |
 |---|---|---|
-| 1.1 | Vendor the fonts (`first-release.md` step 3). First, because it changes every page. | S |
+| 1.1 ✔ | Vendor the fonts (`first-release.md` step 3). Done in #53. | S |
 | 1.2 | Ten real albums on the real model, from at least five households, with their consent. Record cost, number of revisions, and "would you order this?" | owner, M |
-| 1.3 | Compare model mixes on those albums: best everywhere, cheap annotation, cheap revisions. | S |
+| 1.3 | Compare model mixes on those albums: best everywhere, cheap annotation, cheap everything. Decides what a free user may be shown. | S |
 | 1.4 | Print the calibration book at Saal, measure it, replace the `VERIFY` values. | owner, S |
 | 1.5 | Print the same book at a lab with an ordering API. Prodigi is the candidate (see stage 6). It needs its own `phase0/labs/` file. | M |
 | 1.6 | Tag v0.1.0 (`first-release.md` steps 5 and 6). | S |
@@ -151,11 +152,22 @@ The owner makes books for ten waiting-list families with today's editor and
 charges the real price. No accounts and no service: a payment link, an agreed
 way to receive the photographs, and a promise to delete them that is kept.
 
-Ask half for €12 for the file, and half for one price for a delivered book.
-This decides stage 6 for the cost of a few evenings.
+Only in Switzerland, and the owner orders the print by hand.
 
-**Gate:** at least 5 of 10 pay. If they pay only for the delivered book, stage
-6 moves ahead of stage 5's subscription features.
+| Offer | To whom |
+|---|---|
+| The file, CHF 9.90 | everyone, as the smaller choice |
+| The printed book, delivered, CHF 59 | five families |
+| The printed book, delivered, CHF 79 | the other five |
+
+Show the finished design first, then the price, and write down what they say
+when they decline. Ten families prove nothing statistically, but they will tell
+us which of the two products people reach for.
+
+Also show one Swiss photo shop that designs books by hand what the tool does.
+
+**Gate:** at least 5 of 10 pay, and we know for what. If nobody takes the printed
+book, stop and rethink before building stage 4.
 
 ### Stage 4. The gateway: accounts, payment, premium requests
 
@@ -166,7 +178,7 @@ an "ImpaginAI" preset, pastes a key, and is done.
 | # | What | Size |
 |---|---|---|
 | 4.1 | Accounts: sign-in by email link, no passwords. Keys can be revoked. | M |
-| 4.2 | Payment through a merchant of record, which is the seller and files the VAT. | M |
+| 4.2 | Card payment. One ordinary provider for file and book in Switzerland; a merchant of record, which files foreign VAT, only when we sell files abroad (it does not cover printed goods). | M |
 | 4.3 | Metering: count designs and revisions per album; record the real cost of every call. | M |
 | 4.4 | Limits: allowance per account, a daily spending cap for the whole service, and a stop switch. | S |
 | 4.5 | In the app: the preset, "3 of 5 designs left", and a plain sentence when they run out. | S |
@@ -177,7 +189,7 @@ an "ImpaginAI" preset, pastes a key, and is done.
 - **The gateway stores no photographs and no prompts,** only counts and costs.
 - The gateway chooses the model, so models change in one place.
 
-**Gate:** a stranger subscribes, designs, cancels and is refunded without help,
+**Gate:** a stranger buys a pack, designs, and is refunded without help,
 and recorded cost matches the provider's bill.
 
 ### Stage 5. The website
@@ -195,8 +207,14 @@ browser ─> front door (login, payment, album list) ─> one editor container p
 ```
 
 One customer's photographs are never in another's process, and a malicious
-image is contained. The price is memory per open album and a few seconds to
-start; idle containers stop.
+image is contained. An open album was measured at about 60 MB of memory and a
+render at about 500 MB for 8 seconds, so albums stay open cheaply and rendering
+runs as a separate job.
+
+**Where:** managed Kubernetes at **Exoscale in Zurich**, from about €91 a month,
+using only plain Kubernetes, S3 storage and Postgres so that it can move.
+Infomaniak is cheaper, Azure is two to three times dearer. The comparison is in
+the [research](../research/2026-12-25-market-hosting-company.md).
 
 | # | What | Size |
 |---|---|---|
@@ -208,17 +226,18 @@ start; idle containers stop.
 | 5.6 | Backups with a tested restore, monitoring, a status page, support by email. | M |
 | 5.7 | External security review of login, album isolation and upload. | S |
 | 5.8 | Private beta from the waiting list, then open. | M |
-| 5.9 | Reasons to stay subscribed: year book, family contributions, lasting web albums. | L |
+| 5.9 | Relatives add photographs and captions; a year book that fills up month by month. The basis for any subscription. | L |
 
-Web albums carry a small "Made with ImpaginAI" link (removable in Plus). For a
+Web albums carry a small "Made with ImpaginAI" link. For a
 family product, that is the cheapest advertising there is.
 
 **Gate for opening:** the beta runs a month with no lost album and no cross-
 account access, and a deletion request has been carried out and checked.
 
-### Stage 6. The printed book
+### Stage 6. The printed book, automated
 
-"Order this book" in the editor, one price, delivered.
+"Order this book" in the editor, one price, delivered. Until then the owner
+places each order by hand.
 
 - **Prodigi** lists a [layflat book](https://www.prodigi.com/products/books-and-magazines/layflat-photo-book/)
   with a print API: 21 × 21 and 29.7 × 29.7 cm, from £17.53 wholesale. A
@@ -226,10 +245,9 @@ account access, and a deletion request has been carried out and checked.
   confirmed**; #18 asks the same questions of other labs.
 - Saal: no ordering API was found. It stays the choice for people who upload
   the PDF themselves.
-- **Physical goods need a second payment route.** Paddle
-  [excludes them](https://paddle.com/support/aup/), and Stripe's managed
-  service is reported to cover digital products only. We would then be the
-  seller: our own VAT, returns and complaints about print.
+- **We are the seller of a physical product:** returns, damaged parcels and
+  complaints about print are ours. Merchants of record do not take this over;
+  Paddle [excludes physical goods](https://paddle.com/support/aup/).
 - Every order is validated, and the customer approves a proof before it is sent.
 
 ## Before the first stranger's photograph
@@ -257,31 +275,36 @@ this list;** it is written by engineers.
 | Risk | Answer |
 |---|---|
 | The books are not good enough | Stage 1 gate. Nothing else matters until it passes. |
-| Families will not pay for a file | Stage 3 asks for money first; stage 6 is the fallback. |
+| Families will not pay for a file | The printed book is the main product; stage 3 asks for money first. |
+| Others already sell this: PhotoBookLab offers nearly the same for $9.99 | Compete on how the book looks and on the printed result, not on the idea or the price. |
 | Free users or a stolen key run up a bill | Money caps per account and per day (4.4). |
 | Photographs leak | One container per album, no keys inside, short retention, outside review. |
-| One person runs it all | Merchant of record, few moving parts, no phone support, limited beta places. |
+| One person runs it all | Managed hosting, few moving parts, no phone support, limited beta places. |
 | Somebody else hosts the open code | AGPL makes them publish their changes. Our advantage is the prompt tuning, print partners and trust. |
+
+## The seller
+
+**Einzelfirma for stage 3, GmbH before stage 5 opens to the public.** As a
+private person the owner is liable with everything they own, for strangers'
+photographs and for a physical product. Costs, thresholds and what a GmbH does
+*not* protect against are in the
+[research](../research/2026-12-25-market-hosting-company.md).
 
 ## Questions for the owner
 
-1. **Where does the service code live?** Proposed: a separate private
-   repository; the album engine stays here under AGPL.
-2. **Where does the website run?** Proposed: a rented server in Switzerland or
-   the EU, not the homelab: a home connection should not hold strangers' family
-   photographs.
-3. **Who is the seller?** A private person or a company. Affects liability,
-   payment sign-up and the CLA. Needed before stage 3.
-4. **Are the prices right to test:** €12 a book, €49 a year, €7.90 a month?
-5. **Is the printed book a goal,** with you as the seller of a physical product,
-   or do we stop at the file?
+1. **Switzerland only at first?** Proposed: yes. It avoids foreign VAT and EU
+   paperwork until the product has proven itself.
+2. **Drop the subscription from the launch?** Proposed: yes, and return to it
+   with a printed year book.
+3. **Test CHF 59 and CHF 79** for the delivered book, and CHF 9.90 for the file?
+4. **Exoscale in Zurich,** or is staying on Azure worth two to three times the
+   price because you already know it? Not needed before stage 4.
 
 ## Not verified
 
-- Competitor, lab and payment facts come from web searches on 24 December 2026.
-  The vendors' own pages could not be opened from the development sandbox.
-  Check each before relying on it.
-- Payment: Paddle is reported at 5% + $0.50. Stripe Managed Payments is reported
-  to accept Swiss sellers, at 3.5% on top of normal fees. Lemon Squeezy is
-  reported to be closing: do not build on it.
-- AI costs are the README's estimates.
+- Competitor, lab, payment and hosting facts come from web searches on 24 and 25
+  December 2026. The vendors' own pages could not be opened from the development
+  sandbox. Check each before relying on it.
+- Lemon Squeezy is reported to be closing: do not build on it.
+- AI costs are the README's estimates. Memory was measured with small synthetic
+  photographs.
