@@ -11,11 +11,11 @@ here, not repeated.
 | Question | Answer |
 |---|---|
 | How the public uses it | **All three:** the self-hosted app stays free and complete, a paid AI gateway serves it, and a website opens it to everyone. |
-| What is sold | **The printed book, and also the file alone.** Per book or by subscription was the first answer; the owner is no longer sure, so the price is what stage 3 tests. |
+| What is sold | **The printed book, and also the file alone.** No subscription at launch. Prices to test: CHF 9.90 for the file, CHF 59 and CHF 79 for the delivered book. |
 | Who it is for first | **Families and travellers.** |
 | What is proven today | **Nothing yet.** The owner is testing the first real design. |
-| Where the service code lives | A **new private repository**, created by the owner. |
-| Where it runs | Managed Kubernetes; Azure was the first idea, other providers are open. |
+| Where the service code lives | A **separate private repository**; it exists and is empty. |
+| Where it runs | Managed Kubernetes. **Exoscale is tried first.** |
 | Who sells | The owner in person for now, in Zurich. A company if there are good reasons. |
 
 ## The plan in short
@@ -152,7 +152,8 @@ The owner makes books for ten waiting-list families with today's editor and
 charges the real price. No accounts and no service: a payment link, an agreed
 way to receive the photographs, and a promise to delete them that is kept.
 
-Only in Switzerland, and the owner orders the print by hand.
+In Switzerland, because the owner orders each print by hand and should be able to
+talk to all ten families.
 
 | Offer | To whom |
 |---|---|
@@ -211,10 +212,19 @@ image is contained. An open album was measured at about 60 MB of memory and a
 render at about 500 MB for 8 seconds, so albums stay open cheaply and rendering
 runs as a separate job.
 
-**Where:** managed Kubernetes at **Exoscale in Zurich**, from about €91 a month,
-using only plain Kubernetes, S3 storage and Postgres so that it can move.
-Infomaniak is cheaper, Azure is two to three times dearer. The comparison is in
-the [research](../research/2026-12-25-market-hosting-company.md).
+**Where:** managed Kubernetes at **Exoscale in Zurich**, using only plain
+Kubernetes, S3 storage and Postgres so that it can move. It is a choice to test,
+not a certainty: the alternatives are in the
+[research](../research/2026-12-25-market-hosting-company.md). Before building on
+it, one trial day with the existing image must show that:
+
+- an album opens within 10 seconds, and a real 100-photograph book renders;
+- an album is still there after its node is switched off;
+- one album's container can reach neither another album nor the internet;
+- a backup can be restored;
+- the bill for the day matches what was expected.
+
+If it fails, repeat the day at Infomaniak.
 
 | # | What | Size |
 |---|---|---|
@@ -290,15 +300,29 @@ photographs and for a physical product. Costs, thresholds and what a GmbH does
 *not* protect against are in the
 [research](../research/2026-12-25-market-hosting-company.md).
 
+## Where we sell
+
+Nothing technical stops us from selling to the whole world. The two products
+differ in paperwork, so they open at different speeds:
+
+| | From when the website opens | Why |
+|---|---|---|
+| **File** | Worldwide | A merchant of record becomes the seller and handles foreign VAT. It costs about 0.40 more per file in fees; with 19% VAT inside the 9.90, about 6.90 is left instead of 8.90. |
+| **Printed book** | Switzerland, then the EU, then others | Nobody takes this over for us. A book printed in the EU for an EU customer probably needs a VAT registration in the country it ships from. A forum post puts that at €5,000–6,000 a year, which is the margin on about 400 books. |
+
+Selling to EU customers at all, files included, also needs an EU data-protection
+representative (about CHF 600 a year), and consent before a download starts so
+that it cannot be returned after use. Printed books with the customer's own
+photographs are generally exempt from the 14-day return.
+
+**The printed book opens in the EU** when Swiss sales show a margin that pays for
+the registration, or earlier if the print partner can be the seller there. Ask
+Prodigi. A tax adviser confirms this section before stage 5.
+
 ## Questions for the owner
 
-1. **Switzerland only at first?** Proposed: yes. It avoids foreign VAT and EU
-   paperwork until the product has proven itself.
-2. **Drop the subscription from the launch?** Proposed: yes, and return to it
-   with a printed year book.
-3. **Test CHF 59 and CHF 79** for the delivered book, and CHF 9.90 for the file?
-4. **Exoscale in Zurich,** or is staying on Azure worth two to three times the
-   price because you already know it? Not needed before stage 4.
+1. **Sell the file worldwide, and the printed book in Switzerland first?**
+   Proposed: yes. See "Where we sell".
 
 ## Not verified
 

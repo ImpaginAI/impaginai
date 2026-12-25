@@ -102,14 +102,28 @@ books at a time.
 | **[Infomaniak](https://www.eucloudcost.com/providers/infomaniak/)**, managed Kubernetes | about €60 for three nodes of 4 vCPU / 8 GB with load balancer; control plane free | Cheapest; Swiss (Geneva) | One [review](https://www.eucloudcost.com/blog/infomaniak-cluster/) reports very slow disks and nodes that fail to start |
 | **Azure AKS**, Switzerland North | about [$77 per 2 vCPU / 8 GB node](https://www.devzero.io/instances/azure/Standard_B2ms), so $154 for two, plus load balancer and storage | Zurich; the owner already runs another project on Azure | Two to three times the price; US company, which matters for a privacy promise |
 | **Azure Container Apps** | near zero while empty: [180,000 vCPU-seconds free a month](https://containerapps.azure.com/docs/containerapps/faq) | Nothing to operate, scales to zero | Its isolated sessions appear to keep [no files](https://learn.microsoft.com/en-us/azure/container-apps/sessions-custom-container), and an album *is* files; ties us to Azure |
+| **[Fly.io](https://docs.fly.io/launch/autostop-autostart)** | small: a sleeping album costs only its storage, about $0.15 per GB | **Technically the closest fit:** one small machine per album that sleeps and wakes by itself, with its own disk. No Kubernetes to run | US company; no Zurich location confirmed; its own way of working, so harder to leave |
+| Google Cloud Run | near zero while empty | Scales to zero | Same file problem as Azure Container Apps; US company; whether Zurich costs more was not confirmed |
 | **[Hetzner](https://www.eucloudcost.com/providers/hetzner/)**, own k3s | about €8.50 per 4 vCPU / 8 GB server | Cheapest per GB | Germany or Finland; you run Kubernetes yourself; prices rose twice in 2026 |
 
 ### Recommendation
 
-**Exoscale in Zurich, on standard Kubernetes only.** "Your photographs stay in
-Zurich, with a Swiss company" is worth more to families than the €30 a month
-Infomaniak saves. Keep Infomaniak as the second choice, and spend one day
-running the existing image on both before deciding.
+**Try Exoscale in Zurich first, on standard Kubernetes only.** It is a good
+choice, not a proven best one:
+
+- If only the technology counted, **Fly.io** would fit better. Exoscale wins
+  because "your album is stored in Zurich" is a promise families understand, and
+  because plain Kubernetes can be moved. It is a promise about storage only: small
+  copies of the photographs still go to the model provider.
+- **Say "stored in Switzerland", not "a Swiss-owned company".** Exoscale's
+  operator is Swiss but reported to be [part of the A1 Group](https://c9group.dev/en/articles/exoscale-european-cloud-review),
+  which is Austrian. Infomaniak is the one to pick if Swiss ownership matters.
+- Known weak points, from [one](https://www.eucloudcost.com/blog/exoscale-cluster/)
+  [review each](https://c9group.dev/en/articles/exoscale-european-cloud-review):
+  the cluster's management address is always public, and half the Zurich clusters
+  had to be restored from a snapshot in June 2025. A cluster lives in one zone,
+  so backups belong in another.
+- Infomaniak is the fallback.
 
 - Use only plain Kubernetes, S3 storage and Postgres, so moving is a day's work
   and Azure stays possible.
@@ -152,11 +166,26 @@ properly is the only protection.
 - If you are employed, read your contract first: side businesses may need
   consent, and some contracts claim software you write.
 
-**Start by selling only in Switzerland.** Below CHF 100,000 that should mean no
-VAT, and it avoids EU consumer VAT, the
-[EU data-protection representative](https://www.sidd.swiss/en/services/eu-representative)
-(about CHF 600 a year) and EU product-safety paperwork until the product has
-proven itself. Import tax on books printed abroad needs checking.
+**Selling in Switzerland** should need no VAT below CHF 100,000 a year. Import tax
+on a single book printed in the EU should be zero: tax of
+[CHF 5 or less is not collected](https://www.bazg.admin.ch/dam/de/sd-web/uX3KrZEGUxVC/steuerbefreiungen-de.pdf),
+and 8.1% of about CHF 31 is CHF 2.50.
+
+**Selling abroad**
+
+- *Files to EU consumers:* EU VAT is due
+  [from the first sale](https://goodvat.com/guides/selling-to-eu/non-union-oss-digital-services/),
+  with no minimum. Either one quarterly return for all EU countries, or a merchant
+  of record that does it, also for the rest of the world.
+- *Books printed in the EU for EU consumers:* a VAT registration in the country
+  the book ships from is probably needed. A forum
+  post puts that at €5,000–6,000 a year per country; get a real quote.
+- *Any EU customer:* an
+  [EU data-protection representative](https://www.sidd.swiss/en/services/eu-representative),
+  about CHF 600 a year, and the
+  [withdrawal rules](https://help.shopify.com/en/manual/compliance/legal/eu-right-of-withdrawal).
+  Personalised goods are exempt; a download is exempt once the customer has agreed
+  to give up the right before it starts.
 
 An hour with a fiduciary (*Treuhänder*) and an hour with a lawyer should confirm
 this section before stage 3.
