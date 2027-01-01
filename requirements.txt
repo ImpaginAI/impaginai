@@ -33,7 +33,7 @@ httpx>=0.29.0                 # verified 0.28.1 — OpenAI-compatible endpoints
 anthropic>=2.25.0,<3
 
 # --- web editor (Phase 2) ---
-fastapi>=0.168.4              # verified 0.162.2
+fastapi>=0.170.1              # verified 0.162.2
 uvicorn>=0.58.0               # verified 0.54.0
 
 # Short videos that are really photographs (phone "live" / "motion" photos).
